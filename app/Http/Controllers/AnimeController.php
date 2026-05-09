@@ -12,11 +12,19 @@ class AnimeController extends Controller
     use ApiResponse;
     public function getAnimes() {
         try {
-            $datas = Anime::get();
+            $datas = Anime::with([
+                'episodes',
+                'genres',
+                'schedules',
+                'ratings',
+                'viewers'
+            ])->get();
 
             return $this->successResponse($datas, 'Berhasil mengambil Daftar Anime', 200);
         } catch (Exception $e) {
-            return $this->errorResponse($e->getMessage(), $e->getCode());
+            $code = (int) $e->getCode();
+            $statusCode = ($code >= 100 && $code <= 599) ? $code : 500; 
+            return $this->errorResponse($e->getMessage(), $statusCode);
         }
     }
 }

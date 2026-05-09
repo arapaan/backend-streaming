@@ -41,7 +41,7 @@ class WatchHistorySeeder extends Seeder
         ];
 
         foreach ($histories as $history) {
-            DB::table('watch_history')->insert([
+            DB::table('watch_histories')->insert([
                 ...$history,
                 'created_at' => now(),
                 'updated_at' => now(),
